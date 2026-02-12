@@ -13,7 +13,7 @@ async function fetchImage(){
 
     try {
         await fetch(
-            `https://api.unsplash.com/photos?per_page=${inputValue}&page=1&client_id=${accessKey}`
+            `https://api.unsplash.com/photos?per_page=${inputValue}&page=${Math.round(Math.random() * 1000)}&client_id=${accessKey}`
         ).then(
             (res)=>res.json()
             .then((data)=> {
