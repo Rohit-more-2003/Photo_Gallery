@@ -1,5 +1,6 @@
 const btnEl = document.getElementById("btn");
 const errorMessageEl = document.getElementById("errorMessage");
+const galleryEl = document.getElementById("gallery")
 
 async function fetchImage(){
     const inputValue = document.getElementById("input").value;
@@ -11,13 +12,24 @@ async function fetchImage(){
         return;
     }
 
+    imgs = "";
+
     try {
         await fetch(
             `https://api.unsplash.com/photos?per_page=${inputValue}&page=${Math.round(Math.random() * 1000)}&client_id=${accessKey}`
         ).then(
             (res)=>res.json()
             .then((data)=> {
-                console.log(data);
+                if(data){
+                    data.forEach((pic)=>{
+                        imgs += `
+                        <img src=${pic.urls.small} alt="image"/>
+                        `;
+
+                        galleryEl.style.display = "block";
+                        galleryEl.innerHTML = imgs;
+                    })
+                }
             })
         );
 
