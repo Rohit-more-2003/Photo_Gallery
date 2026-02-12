@@ -1,8 +1,15 @@
-const btnEl = document.getElementById("btn")
+const btnEl = document.getElementById("btn");
+const errorMessageEl = document.getElementById("errorMessage");
 
 function fetchImage(){
-    const inputValue = document.getElementById("input").value
+    const inputValue = document.getElementById("input").value;
     const accessKey = "SObzvByzdxwYTIpnpMxEPQQCfHaLFAjTHk5MrLPy2Sw"
+
+    if(inputValue > 10 || inputValue < 1){
+        errorMessageEl.style.display = "block";
+        errorMessageEl.innerText = "Number should be between 0 and 11.";
+        return;
+    }
 
     fetch(
         `https://api.unsplash.com/photos?per_page=${inputValue}&page=1&client_id=${accessKey}`
@@ -12,6 +19,8 @@ function fetchImage(){
             console.log(data);
         })
     );
+
+    errorMessageEl.style.display = "None";
 }
 
 btnEl.addEventListener("click", fetchImage)
