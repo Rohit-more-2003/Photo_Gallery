@@ -1,7 +1,7 @@
 const btnEl = document.getElementById("btn");
 const errorMessageEl = document.getElementById("errorMessage");
 
-function fetchImage(){
+async function fetchImage(){
     const inputValue = document.getElementById("input").value;
     const accessKey = "SObzvByzdxwYTIpnpMxEPQQCfHaLFAjTHk5MrLPy2Sw"
 
@@ -11,16 +11,21 @@ function fetchImage(){
         return;
     }
 
-    fetch(
-        `https://api.unsplash.com/photos?per_page=${inputValue}&page=1&client_id=${accessKey}`
-    ).then(
-        (res)=>res.json()
-        .then((data)=> {
-            console.log(data);
-        })
-    );
+    try {
+        await fetch(
+            `https://api.unsplash.com/photos?per_page=${inputValue}&page=1&client_id=${accessKey}`
+        ).then(
+            (res)=>res.json()
+            .then((data)=> {
+                console.log(data);
+            })
+        );
 
-    errorMessageEl.style.display = "None";
+        errorMessageEl.style.display = "None";
+    } 
+    catch (error) {
+        errorMessageEl.innerText = "An error happened, try again later";
+    }
 }
 
 btnEl.addEventListener("click", fetchImage)
