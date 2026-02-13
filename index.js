@@ -15,6 +15,12 @@ async function fetchImage(){
     imgs = "";
 
     try {
+        btnEl.style.display = "None";
+
+        const loading = `<img src="Spinner.svg"/>`;
+
+        galleryEl.innerHTML = loading;
+
         await fetch(
             `https://api.unsplash.com/photos?per_page=${inputValue}&page=${Math.round(Math.random() * 1000)}&client_id=${accessKey}`
         ).then(
@@ -22,22 +28,25 @@ async function fetchImage(){
             .then((data)=> {
                 if(data){
                     data.forEach((pic)=>{
-                        imgs += `
-                        <img src=${pic.urls.small} alt="image"/>
-                        `;
+                        imgs += `<img src=${pic.urls.small} alt="image"/>`;
 
                         galleryEl.style.display = "block";
                         galleryEl.innerHTML = imgs;
+
+                        btnEl.style.display = "block";
+
+                        errorMessageEl.style.display = "None";
                     })
                 }
             })
         );
-
-        errorMessageEl.style.display = "None";
     } 
     catch (error) {
+        errorMessageEl.style.display = "block";
         errorMessageEl.innerText = "An error happened, try again later";
+        btnEl.style.display = "block";
+        galleryEl.style.display = "None";
     }
 }
 
-btnEl.addEventListener("click", fetchImage)
+btnEl.addEventListener("click", fetchImage);
